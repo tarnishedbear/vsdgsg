@@ -1,0 +1,20 @@
+name: SMPRules
+version: 1.0.0
+main: com.theossmp.rules.SMPRules
+api-version: '1.21'
+description: Enchant caps, item cooldowns, Nether/End lock commands, and 4-gold gapple recipe.
+
+commands:
+  dimension:
+    description: Lock or unlock Nether and End
+    usage: /dimension <nether|end> <lock|unlock|status>
+    permission: smprules.admin
+  smprules:
+    description: Reload SMPRules config
+    usage: /smprules reload
+    permission: smprules.admin
+
+permissions:
+  smprules.admin:
+    description: OP-only command access
+    default: op

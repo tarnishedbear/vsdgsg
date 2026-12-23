@@ -1,0 +1,21 @@
+# Enchantment caps (0 = banned/removed)
+enchants:
+  max-protection: 3
+  max-sharpness: 4
+  max-density: 3
+  allow-fire-aspect: false
+  allow-flame: false
+
+# Cooldowns in seconds
+cooldowns:
+  ender-pearl: 30
+  mace: 120
+  spear: 15
+
+# Dimension locks
+dimensions:
+  nether-locked: true
+  end-locked: true
+
+# 4-gold golden apple recipe (Cross shape: 4 gold ingots around 1 apple)
+gapple-4-gold-recipe: true
