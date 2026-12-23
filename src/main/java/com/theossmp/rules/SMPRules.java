@@ -87,12 +87,12 @@ public class SMPRules extends JavaPlugin implements Listener, CommandExecutor, T
         boolean allowFireAspect = getConfig().getBoolean("enchants.allow-fire-aspect", false);
         boolean allowFlame = getConfig().getBoolean("enchants.allow-flame", false);
 
-        if (meta instanceof EnchantmentStorageMeta bookMeta) {
-            changed |= sanitizeMap(bookMeta.getStoredEnchants(), bookMeta::addStoredEnchant, bookMeta::removeStoredEnchant,
+       if (meta instanceof EnchantmentStorageMeta bookMeta) {
+            changed |= sanitizeMap(bookMeta.getStoredEnchants(),
+                    (e, l) -> bookMeta.addStoredEnchant(e, l, true),
+                    bookMeta::removeStoredEnchant,
                     maxProt, maxSharp, maxDensity, allowFireAspect, allowFlame);
         } else {
-            changed |= sanitizeMap(meta.getEnchants(), (e, l) -> meta.addEnchant(e, l, true), meta::removeEnchant,
-                    maxProt, maxSharp, maxDensity, allowFireAspect, allowFlame);
         }
 
         if (changed) {
